@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import "./globals.css";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Atlanta Irrigation | Metro Atlanta Irrigation Company",
   description: "Professional irrigation installation, sprinkler repair, and seasonal service across metro Atlanta, GA. Locally owned and licensed.",
 };

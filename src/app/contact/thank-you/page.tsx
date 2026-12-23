@@ -1,10 +1,14 @@
 import Link from "next/link";
+import { absoluteUrl } from "@/lib/site";
 import styles from "./thank-you.module.css";
 
 export const metadata = {
   title: "Thank You | Atlanta Irrigation",
   description:
     "Your estimate request was received. Atlanta Irrigation will be in touch shortly.",
+  alternates: {
+    canonical: absoluteUrl("/contact/thank-you"),
+  },
 };
 
 export default function ContactThankYouPage() {

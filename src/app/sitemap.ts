@@ -1,8 +1,9 @@
 import { MetadataRoute } from "next";
 import { counties } from "@/lib/locations";
+import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://atlantairrigation.com";
+  const base = SITE_URL;
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: base, lastModified: new Date(), changeFrequency: "monthly", priority: 1 },

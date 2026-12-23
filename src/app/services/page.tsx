@@ -1,10 +1,14 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Irrigation Services Metro Atlanta GA | Atlanta Irrigation",
   description:
     "Atlanta Irrigation offers irrigation installation, sprinkler repair, and seasonal startup & winterization across metro Atlanta. Licensed, locally owned, free estimates on installation.",
+  alternates: {
+    canonical: absoluteUrl("/services"),
+  },
 };
 
 export default function ServicesPage() {

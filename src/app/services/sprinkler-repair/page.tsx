@@ -1,10 +1,14 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Sprinkler Repair Metro Atlanta GA | Atlanta Irrigation",
   description:
     "Professional sprinkler repair and irrigation diagnostics across metro Atlanta. Same-day repairs on most calls. We carry common parts on every truck. Licensed, locally owned.",
+  alternates: {
+    canonical: absoluteUrl("/services/sprinkler-repair"),
+  },
 };
 
 const repairSchema = {

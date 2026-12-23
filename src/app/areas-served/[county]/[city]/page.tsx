@@ -1,6 +1,14 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { counties, getCity, getCounty } from "@/lib/locations";
+import { absoluteUrl, SITE_URL } from "@/lib/site";
+import {
+  INSTALLATION_HREF,
+  INSTALLATION_PHRASES,
+  linkFirstPhrase,
+  REPAIR_HREF,
+  REPAIR_PHRASES,
+} from "@/lib/service-links";
 import type { Metadata } from "next";
 
 interface Props {
@@ -19,6 +27,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: city.metaTitle,
     description: city.metaDescription,
+    alternates: {
+      canonical: absoluteUrl(`/areas-served/${params.county}/${params.city}`),
+    },
   };
 }
 
@@ -27,11 +38,18 @@ export default function CityPage({ params }: Props) {
   const county = getCounty(params.county);
   if (!city || !county) notFound();
 
+  const installationLink = linkFirstPhrase(
+    city.installationCopy,
+    INSTALLATION_PHRASES,
+    INSTALLATION_HREF
+  );
+  const repairLink = linkFirstPhrase(city.repairCopy, REPAIR_PHRASES, REPAIR_HREF);
+
   const localBusinessSchema = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     name: "Atlanta Irrigation",
-    url: "https://atlantairrigation.com",
+    url: SITE_URL,
     telephone: "+17702207288",
     address: {
       "@type": "PostalAddress",
@@ -123,13 +141,27 @@ export default function CityPage({ params }: Props) {
       <section className="section-city-services">
         <div className="container">
           <div className="service-section">
-            <h2>Irrigation Installation in {city.name}</h2>
-            <p>{city.installationCopy}</p>
+            <h2>
+              {installationLink.linked ? (
+                "Irrigation Installation"
+              ) : (
+                <Link href={INSTALLATION_HREF}>Irrigation Installation</Link>
+              )}{" "}
+              in {city.name}
+            </h2>
+            <p>{installationLink.node}</p>
           </div>
 
           <div className="service-section">
-            <h2>Sprinkler Repair &amp; Diagnostics in {city.name}</h2>
-            <p>{city.repairCopy}</p>
+            <h2>
+              {repairLink.linked ? (
+                "Sprinkler Repair"
+              ) : (
+                <Link href={REPAIR_HREF}>Sprinkler Repair</Link>
+              )}{" "}
+              &amp; Diagnostics in {city.name}
+            </h2>
+            <p>{repairLink.node}</p>
           </div>
 
           <div className="service-section">

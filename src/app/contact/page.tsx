@@ -1,9 +1,13 @@
 import { ContactForm } from "./ContactForm";
+import { absoluteUrl } from "@/lib/site";
 
 export const metadata = {
   title: "Contact Atlanta Irrigation | Free Estimates Metro Atlanta GA",
   description:
     "Contact Atlanta Irrigation for a free estimate or to schedule irrigation repair across metro Atlanta, GA. Call or request online.",
+  alternates: {
+    canonical: absoluteUrl("/contact"),
+  },
 };
 
 export default function ContactPage() {

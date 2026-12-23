@@ -1,10 +1,14 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Irrigation Installation Metro Atlanta GA | Atlanta Irrigation",
   description:
     "Professional irrigation system installation across metro Atlanta. We design every system around your property's specific soil, grade, water pressure, and plant material. Licensed, locally owned, free estimates.",
+  alternates: {
+    canonical: absoluteUrl("/services/irrigation-installation"),
+  },
 };
 
 const installSchema = {
@@ -87,7 +91,7 @@ export default function IrrigationInstallationPage() {
               not for the minimum that would technically work.
             </p>
             <p>
-              Installation is done by our own licensed technicians. We trench, install, connect, and
+              Installation is done by experienced irrigation crews we partner with. We trench, install, connect, and
               commission the system in a single visit for most residential properties. Before we leave, we
               walk you through the controller, run every zone together, and verify head-to-head coverage
               across the full property. You receive a written zone map and a programming guide specific to
@@ -98,7 +102,7 @@ export default function IrrigationInstallationPage() {
             <ul className="service-list">
               <li>On-site assessment and water pressure test</li>
               <li>Custom zone layout designed to your property</li>
-              <li>Licensed installation by Atlanta Irrigation technicians</li>
+              <li>Professional installation by our partner crews</li>
               <li>Backflow preventer installation and certification</li>
               <li>Smart controller installation (Rachio, Hunter Hydrawise, or Rain Bird)</li>
               <li>Full system commissioning and zone-by-zone walkthrough</li>

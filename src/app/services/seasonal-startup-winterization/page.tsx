@@ -1,10 +1,14 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Irrigation Startup & Winterization Metro Atlanta GA | Atlanta Irrigation",
   description:
     "Spring irrigation startup and fall winterization across metro Atlanta. Full zone inspection, pressure testing, controller programming, and backflow certification. Licensed, locally owned.",
+  alternates: {
+    canonical: absoluteUrl("/services/seasonal-startup-winterization"),
+  },
 };
 
 const seasonalSchema = {

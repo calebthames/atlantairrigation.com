@@ -1,17 +1,21 @@
 import Link from "next/link";
 import { counties } from "@/lib/locations";
+import { absoluteUrl, SITE_URL } from "@/lib/site";
 
 export const metadata = {
   title: "Atlanta Irrigation | Licensed Irrigation Company Metro Atlanta GA",
   description:
     "Atlanta Irrigation serves metro Atlanta with professional irrigation installation, sprinkler repair, and seasonal startup & winterization. Serving counties across the south, west, and north metro. Locally owned and licensed.",
+  alternates: {
+    canonical: absoluteUrl("/"),
+  },
 };
 
 const localBusinessSchema = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   name: "Atlanta Irrigation",
-  url: "https://atlantairrigation.com",
+  url: SITE_URL,
   telephone: "+17702207288",
   email: "info@atlantairrigation.com",
   address: {
