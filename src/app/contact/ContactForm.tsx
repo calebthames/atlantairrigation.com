@@ -41,6 +41,7 @@ export function ContactForm() {
       }
 
       form.reset();
+      window.gtag?.("event", "lead_submit");
       router.push("/contact/thank-you");
     } catch {
       setErrorMessage("Network error. Please check your connection or call (770) 220-7288.");
